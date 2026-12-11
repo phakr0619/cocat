@@ -27,7 +27,7 @@ jobs:
       FUNCTION_NAME: ${{ vars.OPSIN_FUNCTION_NAME || 'ai-chem-editor-opsin' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
