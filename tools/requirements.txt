@@ -1,2 +1,2 @@
-rdkit>=2025.9.1
+rdkit>=2026.9.3
 epam.indigo>=1.40
