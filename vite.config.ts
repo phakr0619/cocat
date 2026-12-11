@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { cpSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize, sep } from 'node:path';
 import { createRequire } from 'node:module';
 import { defineConfig, type Plugin } from 'vite';
@@ -35,9 +35,16 @@ function pdfjsAssets(): Plugin {
       server.middlewares.use('/pdfjs/', (req, res, next) => {
         const rel = decodeURIComponent((req.url ?? '').split('?')[0]).replace(/^\/+/, '');
         const file = resolveAsset(rel);
-        if (!file || !existsSync(file) || !statSync(file).isFile()) return next();
+        if (!file) return next();
+        // 有無を先に確かめずに読む（確かめてから読むまでの間に変わることがないように）。無いときとフォルダのときは読めずに飛ばす
+        let body: Buffer;
+        try {
+          body = readFileSync(file);
+        } catch {
+          return next();
+        }
         res.setHeader('Content-Type', type(file));
-        res.end(readFileSync(file));
+        res.end(body);
       });
     },
     writeBundle(options) {

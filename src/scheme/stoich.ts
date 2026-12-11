@@ -132,7 +132,7 @@ export function stoichTsv(rows: StoichRow[]): string {
 /** 文章や Markdown に貼る表 */
 export function stoichMarkdown(rows: StoichRow[]): string {
   const kind = { substrate: '基質', reagent: '試薬', product: '生成物（理論）' } as const;
-  const cell = (s: string) => s.replace(/\|/g, '\\|');
+  const cell = (s: string) => s.replace(/\\/g, '\\\\').replace(/\|/g, '\\|');
   const lines = ['| | 名前 | MW | 当量 | mmol | mg | µL |', '| --- | --- | --- | --- | --- | --- | --- |'];
   for (const r of rows) lines.push(`| ${kind[r.kind]} | ${cell(r.name)} | ${fmt(r.mw, 2)} | ${fmt(r.equiv, 2)} | ${fmt(r.mmol, 3)} | ${fmt(r.mg, 1)} | ${fmt(r.uL, 1)} |`);
   return lines.join('\n');
