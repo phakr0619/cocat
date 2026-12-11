@@ -15,8 +15,11 @@ export function decodeEntities(s: string): string {
   });
 }
 
+/** 属性の入れ物。ファイルの属性の名前（__proto__・toString など）が Object の組み込みの名前と混ざらないよう、プロトタイプを持たせない */
+const noProto = (): Record<string, string> => Object.create(null);
+
 export function parseXml(src: string): XmlNode {
-  const root: XmlNode = { name: '#root', attrs: {}, children: [], text: '' };
+  const root: XmlNode = { name: '#root', attrs: noProto(), children: [], text: '' };
   const stack: XmlNode[] = [root];
   let i = 0;
   while (i < src.length) {
@@ -60,7 +63,7 @@ export function parseXml(src: string): XmlNode {
     const inner = selfClose ? body.slice(0, -1) : body;
     const nm = inner.match(/^\s*([^\s/>]+)/);
     if (!nm) continue;
-    const node: XmlNode = { name: nm[1], attrs: {}, children: [], text: '' };
+    const node: XmlNode = { name: nm[1], attrs: noProto(), children: [], text: '' };
     const re = /([^\s=]+)\s*=\s*("([^"]*)"|'([^']*)')/g;
     let m: RegExpExecArray | null;
     const rest = inner.slice(nm[0].length);

@@ -197,7 +197,7 @@ export function elementCounts(smiles: string): Counts | null {
 function groupCounts(name: string): Counts | null {
   const key = Object.keys(ABBREVIATIONS).find((k) => k.toLowerCase() === name.trim().toLowerCase());
   if (!key) return null;
-  const withH = elementCounts(ABBREVIATIONS[key].smiles.replace('*', ''));
+  const withH = elementCounts(ABBREVIATIONS[key].smiles.replace(/\*/g, ''));
   if (!withH) return null;
   withH.set('H', (withH.get('H') ?? 0) - 1);
   return withH;

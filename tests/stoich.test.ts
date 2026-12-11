@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { emptyDoc } from '../src/chem/model';
 import { importText } from '../src/io/convert';
 import { addStepWithProduct, addSubstrate, freeFragments, startScheme, updateStep, updateStoich } from '../src/scheme/ops';
-import { stoichTable, stoichTsv } from '../src/scheme/stoich';
+import { stoichMarkdown, stoichTable, stoichTsv } from '../src/scheme/stoich';
 import { loadRDKit } from './rdkit';
 
 beforeAll(loadRDKit);
@@ -48,5 +48,12 @@ describe('化学量論表', () => {
     const tsv = stoichTsv(rows).split('\n');
     expect(tsv[0]).toBe('\t名前\tMW\t当量\tmmol\tmg\tµL');
     expect(tsv[1].split('\t').slice(2)).toEqual(['189.21', '1.00', '2.000', '378.4', '']);
+  });
+});
+
+describe('Markdown の表', () => {
+  it('名前の中の \\ と | をエスケープし、列がずれない', () => {
+    const md = stoichMarkdown([{ kind: 'reagent', name: 'a\\|b', ref: 0 }]).split('\n');
+    expect(md[2]).toBe('| 試薬 | a\\\\\\|b |  |  |  |  |  |');
   });
 });

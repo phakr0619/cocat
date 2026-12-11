@@ -114,3 +114,13 @@ describe('略号を含む反応', () => {
     expect(canonical(docToSmiles(d, first).smiles!)).toBe(canonical('CC(=O)OC(C)(C)C'));
   });
 });
+
+describe('XML の読み込み', () => {
+  it('属性の名前が __proto__ や toString でも、ふつうの属性として持つ', () => {
+    const root = parseXml('<a __proto__="x" constructor="y"/>');
+    const attrs = root.children[0].attrs;
+    expect(attrs['__proto__']).toBe('x');
+    expect(attrs['constructor']).toBe('y');
+    expect(attrs['toString']).toBeUndefined();
+  });
+});
