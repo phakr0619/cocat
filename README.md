@@ -24,6 +24,7 @@ MIT（`LICENSE`）。使っているほかのソフトウェアのライセン�
 - 作ったものとこれから: `docs/roadmap.md`
 - 形式と決まりの説明: `docs/process-record.md`（実験の記録）、`docs/salt-design.md`（塩と立体）、`docs/abbreviation-labels.md`（略号のラベル）、`docs/reopen-figure.md`（図を開き直す）、`docs/opsin-server.md`（名前から構造のサーバー）
 - 公開の手順（AWS）: `docs/hosting.md`
+- セキュリティの検査と、脆弱性の連絡: `docs/security.md`
 
 ## 動かし方
 

@@ -1,0 +1,10 @@
+name: Cocat の CodeQL の設定
+
+# 既定より広く探す規則の集まり。外れの指摘が多すぎたら、この行を消して既定に戻す
+queries:
+  - uses: security-extended
+
+# テストの中の書き方までは見ない
+paths-ignore:
+  - tests
+  - e2e
