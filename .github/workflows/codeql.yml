@@ -1,0 +1,39 @@
+name: CodeQL
+
+# コードの静的な検査（SAST）。外から来た値が、エスケープされずに危ない所（HTML・シェルのコマンドなど）へ届く道を探す。
+# 結果は GitHub の Security タブと、PR の行の注記に出る。指摘があっても、この検査で PR は落とさない（docs/security.md）
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # 週に 1 回、新しい規則で今のコードを見直す（月曜 03:27 UTC）
+    - cron: '27 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: 解析（${{ matrix.language }}）
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # どれも組み立てずに調べる。Java（server/opsin）も Maven で組み立てない
+        language: [javascript-typescript, java-kotlin, python, actions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          config-file: ./.github/codeql/codeql-config.yml
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

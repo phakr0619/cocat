@@ -1,0 +1,37 @@
+# 依存の版を上げる PR を、週に 1 回、種類ごとにまとめて作る（docs/security.md）
+# 脆弱性を直す PR（security updates）は、リポジトリの設定で有効にしてある
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  # 名前 → 構造の OPSIN のサーバ
+  - package-ecosystem: maven
+    directory: /server/opsin
+    schedule:
+      interval: weekly
+    groups:
+      maven:
+        update-types: [minor, patch]
+
+  # CDXML の検証の道具（CI だけで使う）
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: weekly
+    groups:
+      pip:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        update-types: [minor, patch]
